@@ -13,8 +13,7 @@ and automatically finds the optimal solution without writing C++ code.
 
 HS-L bridges *problem definition* and *metaheuristic optimization* in a single workflow.
 
-![flowchart-hsl](https://github.com/user-attachments/assets/2a89acdb-2bd8-4c58-b0bf-1673756f270c)
-
+![flowchart-hsl](https://github.com/user-attachments/assets/6eb7bcf2-03ea-4742-883c-3bafc5e31665)
 
 > **`.hs` file** → defines the optimization model (objective, variables, constraints)  
 > **`.hsparm` file** → provides Harmony Search configuration (HMS, HMCR, PAR, MaxImp, etc.)
