@@ -29,6 +29,7 @@ hsl [OPTIONS]
 | `--PAR` |  | float | 0.7 | Pitch Adjustment Rate |
 | `--HMS` |  | int | 30 | Harmony Memory Size (number of harmonies) |
 | `--max_iter` |  | int | 30000 | Maximum number of improvisations (iterations) |
+| `--seed` | int | (random) | Fixing seed for reproducibility |
 
 ---
 
@@ -51,6 +52,11 @@ Equivalent to:
 ### Override parameters directly from CLI
 ```bash
 ./hsl --HMCR 0.9 --PAR 0.6 --HMS 50 --max_iter 50000
+```
+
+### Fixing seed from CLI
+```bash
+./hsl --HMCR 0.9 --PAR 0.6 --HMS 50 --max_iter 50000 --seed 42
 ```
 
 ---
@@ -125,3 +131,4 @@ the CLI value `0.9` was used.
 |-----------|---------|----------|--------------|
 | Input Files | `--source`, `--param` | `input.hs`, `parameter.hsparm` | File paths |
 | Optimization | `--HMCR`, `--PAR`, `--HMS`, `--max_iter` | 0.95, 0.7, 30, 30000 | Algorithm parameters |
+| Seed | `--seed` | (random) | Arguments for reproducibility |
