@@ -29,7 +29,7 @@ hsl [OPTIONS]
 | `--PAR` |  | float | 0.7 | Pitch Adjustment Rate |
 | `--HMS` |  | int | 30 | Harmony Memory Size (number of harmonies) |
 | `--max_iter` |  | int | 30000 | Maximum number of improvisations (iterations) |
-| `--seed` | int | (random) | Fixing seed for reproducibility |
+| `--seed` |  | int | (random) | Fixing seed for reproducibility |
 
 ---
 
