@@ -47,10 +47,11 @@ N_Seg,300
 
 Expected output:
 ```
-Best value: -0.201976
-x1 = 0.786037
-x2 = 0.619003
-Elapsed CPU time: 0.052 s
+=== Harmony Search Result ===
+Best value: 56.0000
+x1 = 4
+x2 = 6.4
+CPU Time: 0.05 sec
 ```
 
 ---
