@@ -25,11 +25,14 @@ You may type directly into the built-in source editor or open an `.hs` file.
 
 2. Adjust Options
 All Harmony Search parameters can be modified inside the **Option** window:
+<img width="342" height="230" alt="image" src="https://github.com/user-attachments/assets/d1941a94-3a5d-4d44-878b-c6479641e298" />
 
 - HMS  
 - HMCR  
 - PAR  
 - MaxImp  
+
+You can set some option in Control panel:
 - Seed (optional and reproducible)
 
 3. Run the Optimization
