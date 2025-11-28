@@ -3,7 +3,7 @@
 The **HS-L GUI** is the graphical user interface wrapper of HS-L written in C++.  
 It removes the inconvenience of the CLI workflow and enables users to write, run, and inspect HS-L scripts in a fully interactive environment.
 
-## Introduction to HS-L GUI
+## 1. Introduction to HS-L GUI
 
 The HS-L GUI is built using **wxWidgets** and provides a simple, lightweight environment to work with HS-L scripts without needing the command line.
 
@@ -18,7 +18,7 @@ The HS-L GUI is built using **wxWidgets** and provides a simple, lightweight env
 - Fully standalone (no CLI required)  
 - Consistent with CLI behavior internally 
 
-## GUI Workflow
+## 2. GUI Workflow
 
 1. Write or Load the Source Script
 You may type directly into the built-in source editor or open an `.hs` file.
