@@ -71,6 +71,7 @@ prefix        ::= id_expr
                 | "(" expression ")"
                 | ("-") expression              // unary sign
                 ;
+infix          ::= "+" | "-" | "*" | "/" | "^" ;
 
 id_expr ::= IDENT func_call_tail_opt ;
 func_call_tail_opt ::= func_call_tail | ε ;
