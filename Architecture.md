@@ -66,15 +66,16 @@ type          ::= "int" | "any" ;
 ### 3.2 Expressions
 ```
 expression    ::= prefix { infix expression } ;
-prefix        ::= IDENT
+prefix        ::= id_expr
                 | NUMBER_INT | NUMBER_FLOAT
                 | "(" expression ")"
                 | ("-") expression              // unary sign
                 ;
 
-IDENT         ::= IDENT func_call_tail?
-func_call_tail::= "(" [ expression { "," expression } ] ")"
-               | "[" expression "]" ;
+id_expr ::= IDENT func_call_tail_opt ;
+func_call_tail_opt ::= func_call_tail | ε ;
+func_call_tail ::= "(" [ expression { "," expression } ] ")"
+                | "[" expression "]" ;
 ```
 
 ### 3.3 Operator Precedence & Associativity
