@@ -156,8 +156,7 @@ N_Seg,300
 ### Run
 ```bash
 .\hsl.exe -i input.hs -p parameter.hsparm # for Windows
-./hsl-linux -i input.hs -p parameter.hsparm # for macOS
-./hsl-linux -i input.hs -p parameter.hsparm # for Linux
+./hsl -i input.hs -p parameter.hsparm # for macOS and Linux
 ```
 Expected Output:
 
