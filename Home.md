@@ -4,7 +4,7 @@
 designed to define and solve mathematical optimization problems  
 through a simple problem-definition script powered by the **Harmony Search** algorithm.
 
-It allows users to describe objectives, variables, and constraints in an intuitive DSL,  
+It allows users to describe objectives, variables, constants, aliases, and constraints in an intuitive DSL,  
 and automatically finds the optimal solution without writing C++ code.
 
 ---
@@ -15,8 +15,8 @@ HS-L bridges *problem definition* and *metaheuristic optimization* in a single w
 
 ![flowchart-hsl](https://github.com/user-attachments/assets/6eb7bcf2-03ea-4742-883c-3bafc5e31665)
 
-> **`.hs` file** → defines the optimization model (objective, variables, constraints)  
-> **`.hsparm` file** → provides Harmony Search configuration (HMS, HMCR, PAR, MaxImp, etc.)
+> **`.hs` file** - defines the optimization model (objective, variables, constraints, aliases)  
+> **`.hsparm` file** - provides Harmony Search configuration (HMS, HMCR, PAR, MaxImp, N_Seg)
 
 ---
 
@@ -27,7 +27,10 @@ HS-L bridges *problem definition* and *metaheuristic optimization* in a single w
 [OBJ] max 10 * x + 4 * y
 [VAR] x, 0, 10, int
 [VAR] y, 0, 10, any
+[CONST] C1 = 100
+[FUNC] fxy = 10 * x + 5 * y
 [ST] 10 * x + 5 * y <= 300
+[ST] fxy <= C1 * 3
 [END]
 ```
 
@@ -42,16 +45,15 @@ N_Seg,300
 
 ### Run
 ```bash
-./hsl -i input.hs -p parameter.hsparm
+./bin/Windows/hsl.exe -s ./bin/input.hs -p ./bin/parameter.hsparm
 ```
 
 Expected output:
 ```
-=== Harmony Search Result ===
-Best value: 56.0000
-x1 = 4
-x2 = 6.4
-CPU Time: 0.05 sec
+[INFO] Starting HS-L...
+[HS-L] Run start | ...
+Best value: ...
+x[1] = ...
 ```
 
 ---
@@ -65,23 +67,29 @@ cmake -B build -S .
 cmake --build build --config Release
 ```
 
-Binaries will be created under `/bin`:
-- `hsl.exe` (Windows)
-- `hsl-linux`
-- `hsl-macos`
+Pre-compiled binaries are bundled under `/bin`:
+- `bin/Windows/hsl.exe`
+- `bin/Windows/hsl_gui.exe`
+- `bin/Linux/hsl`
+- `bin/Linux/hsl_gui`
+- `bin/macos/hsl`
+- `bin/macos/hsl_gui.app`
+
+Example files are also bundled under `/bin`:
+- `bin/input.hs`
+- `bin/parameter.hsparm`
 
 ---
 
 ## License & Credits
 
 Licensed under the **BSD 3-Clause License**.  
-Uses **CLI11** for command-line interface parsing.
+Uses **CLI11** for command-line interface parsing and **wxWidgets** for the GUI.
 
 Acknowledgement:  
 This project is based on the algorithmic design proposed by **Prof. Zong Woo Geem**,  
 the original creator of the **Harmony Search** algorithm.
 
 > Z. W. Geem, J. H. Kim, and G. V. Loganathan,  
-> *“A New Heuristic Optimization Algorithm: Harmony Search,”*  
-> SIMULATION, vol. 76, no. 2, pp. 60–68, 2001.
-
+> *"A New Heuristic Optimization Algorithm: Harmony Search,"*  
+> SIMULATION, vol. 76, no. 2, pp. 60-68, 2001.

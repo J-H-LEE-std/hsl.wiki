@@ -6,25 +6,26 @@ This guide provides practical examples for creating and running HS-L optimizatio
 
 ## 1. Overview
 
-An HS-L optimization task consists of **two files**:
+An HS-L optimization task usually consists of **two files**:
 
 | File | Purpose |
 |------|----------|
-| `input.hs` | Defines the optimization problem (objective, variables, constraints) |
-| `parameter.hsparm` | Defines Harmony Search parameters (HMS, HMCR, PAR, etc.) |
-
+| `input.hs` | Defines the optimization problem (objective, variables, aliases, constraints) |
+| `parameter.hsparm` | Defines Harmony Search parameters (HMS, HMCR, PAR, MaxImp, N_Seg) |
 
 ---
 
 ## 2. Creating `input.hs`
 
 ### Basic Structure
-Every HS-L script follows the same section order:
+Every HS-L script follows the same section-oriented structure:
 ```
-[OBJ] ...      # Objective function
-[VAR] ...      # Variables and ranges
-[ST]  ...      # (Optional) Constraints
-[END]          # Marks the end of the program
+[OBJ] ...        # Objective function
+[VAR] ...        # Variables and ranges
+[CONST] ...      # Optional constant-like aliases
+[FUNC] ...       # Optional reusable expression aliases
+[ST] ...         # Optional constraints
+[END]            # Marks the end of the program
 ```
 
 ### Example: Linear Optimization
@@ -32,16 +33,19 @@ Every HS-L script follows the same section order:
 [OBJ] max 10 * x + 4 * y
 [VAR] x, 0, 10, int
 [VAR] y, 0, 10, any
+[CONST] C1 = 100
+[FUNC] fxy = 10 * x + 5 * y
 [ST] 10 * x + 5 * y <= 300
+[ST] fxy <= C1 * 3
 [END]
 ```
 
 **Explanation:**
-- `[OBJ]` defines the goal – maximize `10x + 4y`
+- `[OBJ]` defines the goal - maximize `10x + 4y`
 - `[VAR]` defines variables and their domains
-  - `x` ranges from 0 to 10, integer
-  - `y` ranges from 0 to 10, continuous (any)
-- `[ST]` is an optional constraint (`10x + 5y <= 300`)
+- `[CONST]` defines a reusable constant-like alias
+- `[FUNC]` defines a reusable expression alias
+- `[ST]` defines optional constraints
 - `[END]` marks the end of the file
 
 ---
@@ -60,7 +64,7 @@ Declares one variable `x` between 0 and 5.
 ```hsl
 [VAR] x[1..3], -5, 5, any
 ```
-Declares 3 variables: `x[1]`, `x[2]`, and `x[3]`. In this case, the range of `x[1]`, `x[2]`, and `x[3]` is defined identically(In example, `x[1]`, `x[2]`, and `x[3]` all set between -5 and 5.)
+Declares `x[1]`, `x[2]`, and `x[3]` with the same bounds.
 
 You can then reference them in the objective or constraints:
 ```hsl
@@ -73,17 +77,17 @@ You can then reference them in the objective or constraints:
 
 ## 4. Using Built-in Functions
 
-HS-L supports many standard math functions and constants.
+HS-L supports standard math functions, built-in constants, and aggregation helpers.
 
 | Function | Example | Description |
 |-----------|----------|-------------|
 | `sin`, `cos`, `tan` | `sin(x) + cos(y)` | Trigonometric |
 | `exp`, `log`, `log10` | `exp(x)` | Exponential and logarithmic |
-| `abs`, `sqrt` | `abs(x - y)` | Absolute value, square root |
-| `pi`, `e` | `pi * r^2` | Built-in constants |
-| `rand()` | `rand()` | Random number 0–1 |
-| `sum(i, start, end, expr)` | `sum(i, 1, 5, i^2)` | Summation (Σ) |
-| `product(i, start, end, expr)` | `product(i, 1, 3, i)` | Product (Π) |
+| `abs`, `sqrt` | `abs(x - y)` | Absolute value and square root |
+| `pi`, `e`, `inf` | `pi * r^2` | Built-in constants |
+| `rand()` | `rand()` | Random number in `[0, 1]` |
+| `sum(i, start, end, expr)` | `sum(i, 1, 5, i^2)` | Summation |
+| `product(i, start, end, expr)` | `product(i, 1, 3, i)` | Product |
 
 **Example:**
 ```hsl
@@ -105,7 +109,7 @@ Constraints are optional, but useful for defining feasible regions.
 ```
 Each `[ST]` defines one constraint. You can include multiple constraints.
 
-Comparators allowed: `<=`, `>=`, `<`, `>`, `==`, `!=`.
+Comparators allowed: `<=`, `>=`, `<`, `>`, `==`, `=`, `!=`.
 
 ---
 
@@ -126,10 +130,10 @@ N_Seg,300
 | Parameter | Description |
 |------------|-------------|
 | **HMS** | Harmony Memory Size (number of candidate solutions) |
-| **HMCR** | Harmony Memory Consideration Rate (0–1) |
-| **PAR** | Pitch Adjustment Rate (0–1) |
+| **HMCR** | Harmony Memory Consideration Rate |
+| **PAR** | Pitch Adjustment Rate |
 | **MaxImp** | Maximum improvisations (iterations) |
-| **N_Seg** | Number of segments (optional reporting interval) |
+| **N_Seg** | Number of segments used for pitch adjustment width |
 
 ---
 
@@ -155,29 +159,26 @@ N_Seg,300
 
 ### Run
 ```bash
-.\hsl.exe -i input.hs -p parameter.hsparm # for Windows
-./hsl -i input.hs -p parameter.hsparm # for macOS and Linux
+./bin/Windows/hsl.exe -s ./bin/input.hs -p ./bin/parameter.hsparm
 ```
-Expected Output:
 
 ### Output
 ```
-=== Harmony Search Result ===
-Best value: -0.0663723
-  x1 = -0.00438216
-  x2 = -0.0136801
-  x3 = -0.0113302
-CPU Time: 1.22576 sec
+[INFO] Starting HS-L...
+[HS-L] Run start | ...
+Best value: ...
+x[1] = ...
 ```
 
 ---
 
 ## 8. Tips and Common Mistakes
 
-- Always end scripts with `[END]`.
-- The order `[OBJ] → [VAR] → [ST] → [END]` must be preserved.
-- Indices in `[VAR] x[1..n]` must be integers only.
-- Ensure all variables referenced in expressions are declared.
-- Use commas (`,`) to separate parameters in `.hsparm`.
-
-
+- Always end scripts with `[END]`
+- Keep alias names simple identifiers
+- `[FUNC]` is an expression alias, not a parameterized function declaration
+- Indices in `[VAR] x[1..n]` must be integers
+- Ensure all referenced variables are declared
+- Ensure all indexed variables used by `sum` or `product` are defined
+- Use commas (`,`) to separate parameters in `.hsparm`
+- Use `-p` if you want to load a `.hsparm` file explicitly from the CLI
